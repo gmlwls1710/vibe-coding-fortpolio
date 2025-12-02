@@ -1,0 +1,247 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Main Container */
+.portfolio-container {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Hero Section */
+.hero-section {
+    width: 100%;
+    background: linear-gradient(180deg, #f5f5f5 0%, #e8e8e8 100%);
+    padding: 60px 20px 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper {
+    position: relative;
+}
+
+.profile-image {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 8px solid #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+}
+
+/* Content Section */
+.content-section {
+    padding: 50px 30px 60px;
+    text-align: center;
+    max-width: 600px;
+}
+
+.title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.title-light {
+    font-weight: 300;
+    color: #555;
+}
+
+.title-bold {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.description {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.image-credit {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 35px;
+}
+
+.image-credit a {
+    color: #555;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.3s ease;
+}
+
+.image-credit a:hover {
+    color: #1a1a1a;
+}
+
+/* Read More Button */
+.read-more-btn {
+    background: transparent;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #1a1a1a;
+    cursor: pointer;
+    padding: 12px 8px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.read-more-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #1a1a1a;
+    transition: transform 0.3s ease;
+    transform-origin: center;
+}
+
+.read-more-btn:hover {
+    color: #555;
+}
+
+.read-more-btn:hover::after {
+    background-color: #555;
+    transform: scaleX(1.1);
+}
+
+.read-more-btn:active {
+    transform: translateY(1px);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-section {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.content-section {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+/* ==================== */
+/* Mobile Responsive    */
+/* ==================== */
+
+/* Tablets and smaller desktops */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 50px 20px 70px;
+    }
+
+    .profile-image {
+        width: 240px;
+        height: 240px;
+        border-width: 6px;
+    }
+
+    .content-section {
+        padding: 40px 25px 50px;
+    }
+
+    .title {
+        font-size: 2rem;
+        letter-spacing: 0.12em;
+    }
+
+    .description {
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 40px 15px 60px;
+    }
+
+    .profile-image {
+        width: 200px;
+        height: 200px;
+        border-width: 5px;
+    }
+
+    .content-section {
+        padding: 35px 20px 45px;
+    }
+
+    .title {
+        font-size: 1.6rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 25px;
+    }
+
+    .description {
+        font-size: 0.85rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .image-credit {
+        font-size: 0.8rem;
+        margin-bottom: 30px;
+    }
+
+    .read-more-btn {
+        font-size: 0.85rem;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .profile-image {
+        width: 180px;
+        height: 180px;
+    }
+
+    .title {
+        font-size: 1.4rem;
+    }
+
+    .description {
+        font-size: 0.8rem;
+    }
+}
